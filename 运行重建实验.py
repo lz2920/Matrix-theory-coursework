@@ -11,8 +11,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = (ROOT.parent / '20261204-Feng2018三维熔池复现' / 'runs'
-          / 'paper-figures-13s' / 'paper_surfaces.csv')
+SOURCE = ROOT / 'data' / 'paper_surfaces.csv'
 EXPECTED_HASH = 'cbfbc4e9f0770f6ddf31eb23d3f77532abe433f23fdc268726e2bde0068aa100'
 TIMES = (0.6, 1, 2, 3, 5, 7, 9, 11, 13)
 LAYOUTS = ('uniform', 'seam')
@@ -281,7 +280,7 @@ def run(out):
                                      **{f'{name}_K': field[index, j] for name, field in fields.items()}))
     write_csv(out / '典型和异常帧剖面.csv', profile_data)
     np.savez_compressed(out / '主实验温度场.npz', x_mm=x, y_mm=y, time_s=TIMES, **main_fields)
-    metadata = dict(source=str(SOURCE.relative_to(ROOT.parent)), sha256=digest, python=platform.python_version(),
+    metadata = dict(source=str(SOURCE.relative_to(ROOT)), sha256=digest, python=platform.python_version(),
                     numpy=np.__version__, seed=SEED, generator='PCG64', repeats=REPEATS,
                     cases=case_specs, worst_case=worst,
                     checks=['shared input grid and hash', 'synthetic modal recovery',
